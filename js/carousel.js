@@ -8,12 +8,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!track || !cards.length) return;
 
   let currentIndex = 0;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function scrollToCard(index) {
     if (index < 0) index = 0;
     if (index >= cards.length) index = cards.length - 1;
     currentIndex = index;
-    cards[index].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+    cards[index].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
     updateDots();
   }
 
@@ -38,17 +39,26 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateDots() {
     dots.forEach((dot, i) => {
       dot.classList.toggle('is-active', i === currentIndex);
+      dot.setAttribute('aria-current', i === currentIndex ? 'true' : 'false');
     });
+    // Arrows dim at the ends, so it's clear there's nothing further that way
+    if (prevBtn) prevBtn.disabled = currentIndex === 0;
+    if (nextBtn) nextBtn.disabled = currentIndex === cards.length - 1;
   }
 
-  // Scroll updates dots
-  let scrollTimeout;
+  // Dots follow the scroll continuously (once per frame), not after a delay
+  let ticking = false;
   track.addEventListener('scroll', () => {
-    clearTimeout(scrollTimeout);
-    scrollTimeout = setTimeout(() => {
-      currentIndex = getClosestIndex();
-      updateDots();
-    }, 50);
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const i = getClosestIndex();
+      if (i !== currentIndex) {
+        currentIndex = i;
+        updateDots();
+      }
+    });
   }, { passive: true });
 
   // Arrow buttons

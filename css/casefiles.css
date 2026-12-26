@@ -1,0 +1,330 @@
+/* ===== Case Files: About, Projects, Contact =====
+   Extends the ID-badge idea: About is a sticky "profile" beside a career timeline,
+   projects are case files that stack on top of each other as you scroll,
+   and contact is a visitor pass. */
+
+.cf-wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+
+.cf-kicker {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+/* ----- About: sticky profile (title, headline, bio) + timeline ----- */
+.cf-headline {
+  margin: 1.5rem 0 1.75rem;
+  font-size: clamp(1.6rem, 2.3vw, 2.1rem);
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+/* Highlighter-style block; clone keeps the padding when it wraps on phones */
+.cf-headline em {
+  font-family: 'Press Start 2P', monospace;
+  font-style: normal;
+  font-size: 0.62em;
+  letter-spacing: 0;
+  line-height: 1.7;
+  padding: 0.3em 0.35em 0.2em;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cf-about {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: clamp(5rem, 10vw, 9rem) 0;
+}
+
+.cf-profile { position: sticky; top: 6rem; align-self: start; }
+
+.cf-about__title {
+  font-family: 'Press Start 2P', monospace;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3.6vw, 3rem);
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.cf-profile p:not(.cf-headline) { color: var(--text-secondary); line-height: 1.75; max-width: 30rem; }
+.cf-profile p:not(.cf-headline) + p { margin-top: 1rem; }
+
+.cf-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; }
+.cf-meta > span {
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.cf-timeline { list-style: none; position: relative; padding-left: 2.25rem; }
+
+/* Rail that fills as you scroll */
+.cf-timeline::before,
+.cf-timeline::after {
+  content: '';
+  position: absolute;
+  left: 0.45rem;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  width: 2px;
+  background: var(--border-subtle);
+}
+.cf-timeline::after {
+  background: var(--text-primary);
+  transform-origin: top;
+  transform: scaleY(var(--fill, 0));
+}
+
+.cf-step { position: relative; padding: 0 0 clamp(2.5rem, 5vw, 3.75rem); }
+.cf-step:last-child { padding-bottom: 0; }
+
+.cf-step::before {
+  content: '';
+  position: absolute;
+  left: -2.25rem;
+  top: 0.35rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 2px solid var(--border-subtle);
+  z-index: 1;
+  transition: border-color 0.3s ease, background 0.3s ease, scale 0.4s cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+.cf-step.is-lit::before { border-color: var(--text-primary); background: var(--text-primary); scale: 1.15; }
+
+.cf-step__when { font-family: 'Press Start 2P', monospace; font-size: 0.55rem; color: var(--text-tertiary); }
+.cf-step h3 {
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0.6rem 0 0.5rem;
+  color: var(--text-primary);
+}
+.cf-step p { color: var(--text-secondary); line-height: 1.7; max-width: 36rem; }
+
+/* ----- Projects: stacking case files ----- */
+.cf-projects { padding: clamp(3rem, 6vw, 5rem) 0 clamp(5rem, 10vw, 8rem); }
+
+.cf-projects__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 2.5rem;
+}
+
+.cf-projects__head h2 {
+  font-family: 'Press Start 2P', monospace;
+  font-weight: 400;
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  color: var(--text-primary);
+}
+
+.cf-stack { list-style: none; }
+
+.cf-file {
+  position: sticky;
+  top: calc(5.5rem + var(--i) * 1.6rem - var(--stack-shift, 0px));
+  margin-bottom: 7vh;
+  transform-origin: 50% 0;
+}
+
+/* Folder tab */
+.cf-file__tab {
+  display: inline-flex;
+  gap: 1rem;
+  padding: 0.65rem 1.2rem 0.55rem;
+  border-radius: 14px 14px 0 0;
+  background: var(--file-bg);
+  border: 1px solid var(--border-subtle);
+  border-bottom: 0;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.06em;
+  color: var(--file-ink-3);
+  position: relative;
+  top: 1px;
+}
+
+.cf-file__card {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: max(min(62vh, 520px), var(--file-h, 0px));
+  border-radius: 0 20px 20px 20px;
+  background: var(--file-bg);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  box-shadow: 0 -20px 50px -30px rgba(0, 0, 0, 0.5);
+}
+
+/* Alternate paper tones so the stack reads as separate files */
+.cf-file { --file-bg: var(--bg-secondary); --file-ink: var(--text-primary); --file-ink-2: var(--text-secondary); --file-ink-3: var(--text-tertiary); }
+.cf-file:nth-child(even) { --file-bg: var(--bg-surface); }
+.cf-file--ink { --file-bg: #f2f2ef; --file-ink: #0a0a0a; --file-ink-2: #4a4a4a; --file-ink-3: #8a8a8a; }
+
+.cf-file__text {
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--file-ink);
+}
+
+.cf-file__text h3 {
+  font-size: clamp(1.6rem, 3.2vw, 2.8rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.cf-file__text p { color: var(--file-ink-2); line-height: 1.7; }
+
+.cf-file__facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  margin-top: auto;
+  border-top: 1px solid color-mix(in srgb, var(--file-ink) 14%, transparent);
+}
+.cf-file__facts div { padding: 0.9rem 0 0; }
+.cf-file__facts dt { font-family: 'Press Start 2P', monospace; font-size: 0.45rem; color: var(--file-ink-3); text-transform: uppercase; margin-bottom: 0.45rem; }
+.cf-file__facts dd { font-size: 0.95rem; font-weight: 500; }
+.cf-file__facts dd.is-stat { font-family: 'Press Start 2P', monospace; font-size: 1.1rem; font-weight: 400; }
+
+.cf-file__links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cf-btn {
+  padding: 0.6rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid var(--file-ink);
+  color: var(--file-ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: scale 0.2s cubic-bezier(0.2, 0.9, 0.3, 1), background 0.2s ease, color 0.2s ease;
+}
+.cf-btn--solid { background: var(--file-ink); color: var(--file-bg); }
+.cf-btn:active { scale: 0.95; }
+
+.cf-file__media { position: relative; background: #e9e9e6; min-height: 260px; }
+.cf-file__media img, .cf-file__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cf-file__media--contain { background: #fff; }
+.cf-file__media--contain img { object-fit: contain; padding: 12%; }
+
+/* "Stamp" on the media, like a filed document */
+.cf-stamp {
+  position: absolute;
+  right: 1.25rem;
+  top: 1.25rem;
+  padding: 0.5rem 0.7rem;
+  border: 2px solid #c8372d;
+  border-radius: 6px;
+  color: #c8372d;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.06em;
+  rotate: 6deg;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 1;
+}
+
+/* ----- Contact: visitor pass ----- */
+.cf-contact { padding: clamp(4rem, 8vw, 7rem) 0 4rem; display: grid; place-items: center; text-align: center; }
+
+.cf-pass {
+  width: min(100%, 640px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  background: #f2f2ef;
+  color: #0a0a0a;
+  border-radius: 20px;
+  overflow: hidden;
+  text-align: left;
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6);
+  rotate: -1.5deg;
+  transition: rotate 0.5s cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+@media (hover: hover) { .cf-pass:hover { rotate: 0deg; } }
+
+.cf-pass__main { padding: 2rem; display: flex; flex-direction: column; gap: 1.25rem; }
+.cf-pass__main .cf-kicker { color: #8a8a8a; }
+.cf-pass__main h2 { font-family: 'Press Start 2P', monospace; font-weight: 400; font-size: clamp(1.3rem, 3.4vw, 2rem); line-height: 1.3; }
+
+.cf-pass__rows { display: grid; gap: 0.75rem; }
+.cf-pass__rows a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px dashed rgba(0,0,0,0.2); font-size: 1rem; }
+.cf-pass__rows a span:first-child { font-family: 'Press Start 2P', monospace; font-size: 0.5rem; color: #8a8a8a; align-self: center; }
+.cf-pass__rows a:active { opacity: 0.6; }
+
+/* Perforated stub */
+.cf-pass__stub {
+  width: 5.5rem;
+  border-left: 2px dashed rgba(0, 0, 0, 0.25);
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: repeating-linear-gradient(90deg, #0a0a0a 0 2px, transparent 2px 4px, #0a0a0a 4px 5px, transparent 5px 8px) center / 60% 70% no-repeat;
+}
+.cf-pass__stub::before, .cf-pass__stub::after {
+  content: '';
+  position: absolute;
+  left: -0.75rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--bg-primary);
+}
+.cf-pass__stub::before { top: -0.7rem; }
+.cf-pass__stub::after { bottom: -0.7rem; }
+
+.cf-foot { display: flex; justify-content: space-between; padding: 1.5rem 0 3rem; border-top: 1px solid var(--border-subtle); font-size: 0.85rem; color: var(--text-tertiary); }
+
+/* ----- Responsive ----- */
+@media (max-width: 900px) {
+  .cf-about { grid-template-columns: 1fr; }
+  .cf-profile { position: static; }
+  .cf-file__card { grid-template-columns: 1fr; }
+  .cf-file__media { order: -1; min-height: 200px; }
+  .cf-file { top: calc(4.5rem + var(--i) * 0.9rem - var(--stack-shift, 0px)); }
+}
+
+@media (max-width: 480px) {
+  .cf-pass__main { padding: 1.5rem 1.1rem; }
+  .cf-pass__main .cf-kicker { font-size: 0.5rem; }
+  .cf-pass__rows a { gap: 0.6rem; font-size: 0.9rem; }
+  .cf-pass__arrow { display: none; }
+  .cf-pass__stub { width: 3.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-file { position: relative; top: 0; }
+  .cf-pass { rotate: 0deg; }
+}
+
+/* Pulsing "open to work" dot */
+.cf-dot {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: #3ddc84;
+  box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.6);
+  animation: cf-pulse 2.4s ease-out infinite;
+  vertical-align: middle;
+}
+
+@keyframes cf-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 0.6em rgba(61, 220, 132, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-dot { animation: none; }
+}

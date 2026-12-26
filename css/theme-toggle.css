@@ -1,0 +1,101 @@
+/* Light/dark switch — fixed top right, sits above the menu overlay */
+.theme-toggle {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 103;
+  width: 64px;
+  height: 32px;
+  padding: 0;
+  border: 1.5px solid var(--text-primary);
+  border-radius: 999px;
+  /* Floating chrome = translucent material, content scrolls underneath */
+  background: color-mix(in srgb, var(--bg-primary) 62%, transparent);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  color: var(--text-primary);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+.theme-toggle__icon {
+  width: 14px;
+  height: 14px;
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+/* Sliding knob */
+.theme-toggle__knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  /* Spring-like curve with a touch of overshoot — the switch is "thrown" */
+  transition:
+    transform 0.42s cubic-bezier(0.34, 1.36, 0.64, 1),
+    width 0.2s cubic-bezier(0.2, 0.9, 0.3, 1),
+    background-color 0.45s ease;
+}
+
+/* Light: knob covers the sun, so the sun icon shows inverted on the knob */
+.theme-toggle__icon--sun { color: var(--bg-primary); }
+.theme-toggle__icon--moon { color: var(--text-tertiary); }
+
+:root[data-theme="dark"] .theme-toggle__knob {
+  transform: translateX(32px);
+}
+
+:root[data-theme="dark"] .theme-toggle__icon--sun { color: var(--text-tertiary); }
+:root[data-theme="dark"] .theme-toggle__icon--moon { color: var(--bg-primary); }
+
+@media (hover: hover) {
+  .theme-toggle:hover .theme-toggle__knob {
+    transform: translateX(2px);
+  }
+
+  :root[data-theme="dark"] .theme-toggle:hover .theme-toggle__knob {
+    transform: translateX(30px);
+  }
+}
+
+/* Press: the knob stretches toward where it's about to go (like an iOS switch).
+   Feedback starts on pointer-down, before the click commits. */
+.theme-toggle:active .theme-toggle__knob {
+  width: 29px;
+  transform: translateX(0);
+}
+
+:root[data-theme="dark"] .theme-toggle:active .theme-toggle__knob {
+  transform: translateX(26px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle__knob {
+    transition: transform 0.2s ease, background-color 0.3s ease;
+  }
+}
+
+@media (max-width: 480px) {
+  .theme-toggle {
+    top: 1.35rem;
+    right: 1.25rem;
+  }
+
+  .nav__burger {
+    top: calc(1.35rem - 6px);
+  }
+}

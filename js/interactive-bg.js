@@ -9,6 +9,10 @@ document.addEventListener('DOMContentLoaded', () => {
   let grid = [];
   let time = 0;
 
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  let ink = css('--ink-rgb') || '0, 0, 0';
+  window.addEventListener('themechange', () => { ink = css('--ink-rgb') || ink; });
+
   const CELL_SIZE = 16;
   const MOUSE_RADIUS = 120;
 
@@ -84,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
           opacity = 0.3 + force * 0.5;
         }
 
-        ctx.fillStyle = `rgba(0, 0, 0, ${opacity})`;
+        ctx.fillStyle = `rgba(${ink}, ${opacity})`;
         ctx.fillText(char, cell.x, cell.y + waveOffset);
       }
     }
@@ -123,7 +127,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Text parallax on mouse move ---
   const heroContainer = document.querySelector('.hero__container');
-  if (heroContainer) {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (heroContainer && !reduceMotion) {
     document.addEventListener('mousemove', (e) => {
       const cx = (e.clientX / window.innerWidth - 0.5) * 2;
       const cy = (e.clientY / window.innerHeight - 0.5) * 2;

@@ -1,7 +1,6 @@
 /* Scroll-reveal base state */
 [data-reveal] {
   opacity: 0;
-  will-change: transform, opacity;
 }
 
 /* Reveal: slide up */

@@ -5,18 +5,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!burger || !overlay) return;
 
-  function toggle() {
-    burger.classList.toggle('is-open');
-    overlay.classList.toggle('is-open');
-    document.body.style.overflow = overlay.classList.contains('is-open') ? 'hidden' : '';
+  burger.setAttribute('aria-expanded', 'false');
+
+  function setOpen(open) {
+    burger.classList.toggle('is-open', open);
+    overlay.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
   }
 
-  burger.addEventListener('click', toggle);
+  const isOpen = () => overlay.classList.contains('is-open');
+
+  burger.addEventListener('click', () => setOpen(!isOpen()));
 
   // Click a link → close menu and scroll
-  links.forEach(link => {
-    link.addEventListener('click', () => {
-      toggle();
-    });
+  links.forEach(link => link.addEventListener('click', () => setOpen(false)));
+
+  // Tapping the empty glass closes it too — never trap the visitor
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      burger.focus();
+    }
   });
 });
