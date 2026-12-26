@@ -170,7 +170,8 @@
 /* Alternate paper tones so the stack reads as separate files */
 .cf-file { --file-bg: var(--bg-secondary); --file-ink: var(--text-primary); --file-ink-2: var(--text-secondary); --file-ink-3: var(--text-tertiary); }
 .cf-file:nth-child(even) { --file-bg: var(--bg-surface); }
-.cf-file--ink { --file-bg: #f2f2ef; --file-ink: #0a0a0a; --file-ink-2: #4a4a4a; --file-ink-3: #8a8a8a; }
+/* Doubled class so the light file wins over the even/odd shading in any position */
+.cf-file.cf-file--ink { --file-bg: #f2f2ef; --file-ink: #0a0a0a; --file-ink-2: #4a4a4a; --file-ink-3: #8a8a8a; }
 
 .cf-file__text {
   padding: clamp(1.5rem, 3.5vw, 3rem);
